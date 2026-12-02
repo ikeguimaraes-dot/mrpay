@@ -1,0 +1,14 @@
+const toggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('#navigation');
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');nav.classList.toggle('open',open)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu')}));
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const earned=document.querySelector('#earned');
+earned.addEventListener('input',()=>{document.querySelector('#earned-value').textContent=currency.format(Number(earned.value));document.querySelector('#available').textContent=currency.format(Math.max(0,Number(earned.value)*.5-150));earned.setAttribute('aria-valuetext',currency.format(Number(earned.value)))});
+const dialog=document.querySelector('#participation');
+document.querySelector('#open-dialog').addEventListener('click',()=>{dialog.showModal();document.body.classList.add('dialog-open')});
+document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+document.querySelector('#copy-message').addEventListener('click',async()=>{const status=document.querySelector('.copy-status');try{await navigator.clipboard.writeText(document.querySelector('#rh-message').textContent);status.textContent='Mensagem copiada. Envie pelo canal que você usa com o RH.'}catch{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(document.querySelector('#rh-message'));selection.removeAllRanges();selection.addRange(range);status.textContent='Selecione e copie a mensagem para enviar ao RH.'}});
+document.querySelector('#year').textContent=new Date().getFullYear();
