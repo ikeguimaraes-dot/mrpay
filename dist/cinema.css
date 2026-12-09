@@ -21,3 +21,5 @@
 
 .money-pause.motion-toggle.compact{z-index:5;top:22px;right:22px}
 @media(max-width:760px){.money-pause.motion-toggle.compact{top:13px;right:13px;width:30px;height:30px}}
+/* This standing pose has wider transparent margins than the seated hero. */
+.cinema-ready .money-panther{object-fit:cover}
